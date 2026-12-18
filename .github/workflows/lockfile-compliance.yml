@@ -1,0 +1,435 @@
+name: Actions lockfile compliance exercise
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exercise-step-actions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "[000] actions/checkout"
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        continue-on-error: true
+      - name: "[001] actions/dependency-review-action"
+        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294
+        continue-on-error: true
+      - name: "[002] github/codeql-action/autobuild"
+        uses: github/codeql-action/autobuild@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2
+        continue-on-error: true
+      - name: "[003] astral-sh/setup-uv"
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        continue-on-error: true
+      - name: "[004] actions/stale"
+        uses: actions/stale@4391f3da665fdf50b6810c1a66712fb9ba21aa93
+        continue-on-error: true
+      - name: "[005] actions/download-artifact"
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        continue-on-error: true
+      - name: "[006] actions/setup-node"
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        continue-on-error: true
+      - name: "[007] audioreach/meta-ar/.github/actions/loading"
+        uses: audioreach/meta-ar/.github/actions/loading@967515a008e07097699328d2c3e8bd8ddc2330b5
+        continue-on-error: true
+      - name: "[008] swatinem/rust-cache"
+        uses: swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
+        continue-on-error: true
+      - name: "[009] google-github-actions/auth"
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        continue-on-error: true
+      - name: "[010] actions/setup-go"
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        continue-on-error: true
+      - name: "[011] qualcomm/commit-emails-check-action"
+        uses: qualcomm/commit-emails-check-action@46c3958ed716495bf05e03c6d1a6760969b948ff
+        continue-on-error: true
+      - name: "[012] actions/checkout"
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        continue-on-error: true
+      - name: "[013] actions/checkout"
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+      - name: "[014] sigstore/cosign-installer"
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
+        continue-on-error: true
+      - name: "[015] actions/checkout"
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e
+        continue-on-error: true
+      - name: "[016] github/codeql-action/init"
+        uses: github/codeql-action/init@107d1bed955603d0450c957e04541fd3660ec063
+        continue-on-error: true
+      - name: "[017] actions/setup-python"
+        uses: actions/setup-python@e9aba2c848f5ebd159c070c61ea2c4e2b122355e
+        continue-on-error: true
+      - name: "[018] dcarbone/install-jq-action"
+        uses: dcarbone/install-jq-action@b7ef57d46ece78760b4019dbc4080a1ba2a40b45
+        continue-on-error: true
+      - name: "[019] actions/stale"
+        uses: actions/stale@1e223db275d687790206a7acac4d1a11bd6fe629
+        continue-on-error: true
+      - name: "[020] docker/setup-buildx-action"
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
+        continue-on-error: true
+      - name: "[021] actions/dependency-review-action"
+        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48
+        continue-on-error: true
+      - name: "[022] actions/checkout"
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        continue-on-error: true
+      - name: "[023] audioreach/meta-audioreach/.github/actions/loading"
+        uses: audioreach/meta-audioreach/.github/actions/loading@a7ef5a06b8c34862314c189db9ff5080d0ee5646
+        continue-on-error: true
+      - name: "[024] docker/login-action"
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9
+        continue-on-error: true
+      - name: "[025] todogroup/repolinter-action"
+        uses: todogroup/repolinter-action@4d478dcd860571382da7d512d6dc6dd5f554fbb2
+        continue-on-error: true
+      - name: "[026] dataaxiom/ghcr-cleanup-action"
+        uses: dataaxiom/ghcr-cleanup-action@d52806a0dc70b430571a37da1fde39733ffd640f
+        continue-on-error: true
+      - name: "[027] actions/checkout"
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        continue-on-error: true
+      - name: "[028] docker/login-action"
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        continue-on-error: true
+      - name: "[029] actions/setup-node"
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        continue-on-error: true
+      - name: "[030] actions/setup-node"
+        uses: actions/setup-node@f1f314fca9dfce2769ece7d933488f076716723e
+        continue-on-error: true
+      - name: "[031] actions/configure-pages"
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+        continue-on-error: true
+      - name: "[032] actions/stale"
+        uses: actions/stale@1e223db275d687790206a7acac4d1a11bd6fe629
+        continue-on-error: true
+      - name: "[033] actions/checkout"
+        uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        continue-on-error: true
+      - name: "[034] actions/stale"
+        uses: actions/stale@5bef64f19d7facfb25b37b414482c7164d639639
+        continue-on-error: true
+      - name: "[035] docker/login-action"
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f
+        continue-on-error: true
+      - name: "[036] actions/download-artifact"
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        continue-on-error: true
+      - name: "[037] actions/checkout"
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        continue-on-error: true
+      - name: "[038] peter-evans/create-pull-request"
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1
+        continue-on-error: true
+      - name: "[039] korthout/backport-action"
+        uses: korthout/backport-action@7c3f6cd5843cac11bc59a04a1b7699af93261670
+        continue-on-error: true
+      - name: "[040] actions/download-artifact"
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        continue-on-error: true
+      - name: "[041] actions/setup-python"
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        continue-on-error: true
+      - name: "[042] actions/download-artifact"
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        continue-on-error: true
+      - name: "[043] mdkinney/github-action-assign-reviewers"
+        uses: mdkinney/github-action-assign-reviewers@9fa7a68d3edc08f973c7d9d5d43356a67f5b1c1a
+        continue-on-error: true
+      - name: "[044] actions/download-artifact"
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        continue-on-error: true
+      - name: "[045] actions/checkout"
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e
+        continue-on-error: true
+      - name: "[046] audioreach/audioreach-workflows/.github/actions/build_docker_image"
+        uses: audioreach/audioreach-workflows/.github/actions/build_docker_image@03549bed1b2df002a3dff65beeb1eedf75a2fc26
+        continue-on-error: true
+      - name: "[047] docker/setup-buildx-action"
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
+        continue-on-error: true
+      - name: "[048] mattnotmitt/doxygen-action"
+        uses: mattnotmitt/doxygen-action@842268f8db8920aa97f0fddc12e9549fd177ce07
+        continue-on-error: true
+      - name: "[049] microsoft/setup-msbuild"
+        uses: microsoft/setup-msbuild@6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce
+        continue-on-error: true
+      - name: "[050] actions/checkout"
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        continue-on-error: true
+      - name: "[051] github/codeql-action/init"
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        continue-on-error: true
+      - name: "[052] astral-sh/setup-uv"
+        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d
+        continue-on-error: true
+      - name: "[053] actions/download-artifact"
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+      - name: "[054] zizmorcore/zizmor-action"
+        uses: zizmorcore/zizmor-action@70fb788f84895a7701f5643d103d587e460b5c99
+        continue-on-error: true
+      - name: "[055] actions/setup-python"
+        uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c
+        continue-on-error: true
+      - name: "[056] qualcomm-linux/github-action-matrix-outputs-write"
+        uses: qualcomm-linux/github-action-matrix-outputs-write@59fdd8db9c91b623ec1111b9c081435b1533f529
+        continue-on-error: true
+      - name: "[057] actions/configure-pages"
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+        continue-on-error: true
+      - name: "[058] actions/stale"
+        uses: actions/stale@1160a2240286f5da8ec72b1c0816ce2481aabf84
+        continue-on-error: true
+      - name: "[059] qualcomm/repo-policy-action"
+        uses: qualcomm/repo-policy-action@67036a2aa86bf8f0cf5657940de632821f2c8ace
+        continue-on-error: true
+      - name: "[060] github/gh-aw-actions/setup"
+        uses: github/gh-aw-actions/setup@53d0749e19424a918acd82b4d140264ce48f2f14
+        continue-on-error: true
+      - name: "[061] azure/setup-helm"
+        uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4
+        continue-on-error: true
+      - name: "[062] davidanson/markdownlint-cli2-action"
+        uses: davidanson/markdownlint-cli2-action@6b51ade7a9e4a75a7ad929842dd298a3804ebe8b
+        continue-on-error: true
+      - name: "[063] actions/setup-node"
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        continue-on-error: true
+      - name: "[064] docker/login-action"
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        continue-on-error: true
+      - name: "[065] actions/labeler"
+        uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13
+        continue-on-error: true
+      - name: "[066] actions/labeler"
+        uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13
+        continue-on-error: true
+      - name: "[067] marocchino/sticky-pull-request-comment"
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88
+        continue-on-error: true
+      - name: "[068] github/codeql-action/analyze"
+        uses: github/codeql-action/analyze@107d1bed955603d0450c957e04541fd3660ec063
+        continue-on-error: true
+      - name: "[069] ludeeus/action-shellcheck"
+        uses: ludeeus/action-shellcheck@00cae500b08a931fb5698e11e79bfbd38e612a38
+        continue-on-error: true
+      - name: "[070] jfrog/setup-jfrog-cli"
+        uses: jfrog/setup-jfrog-cli@6675b0cafba62cbd35fa7ea400b8add57b450719
+        continue-on-error: true
+      - name: "[071] anchore/scan-action/download-grype"
+        uses: anchore/scan-action/download-grype@11983a512817154c80a9db660c1a184be7513ed6
+        continue-on-error: true
+      - name: "[072] audioreach/audioreach-workflows/.github/actions/loading"
+        uses: audioreach/audioreach-workflows/.github/actions/loading@03549bed1b2df002a3dff65beeb1eedf75a2fc26
+        continue-on-error: true
+      - name: "[073] actions/checkout"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        continue-on-error: true
+      - name: "[074] audioreach/meta-ar/.github/actions/build_docker_image"
+        uses: audioreach/meta-ar/.github/actions/build_docker_image@967515a008e07097699328d2c3e8bd8ddc2330b5
+        continue-on-error: true
+      - name: "[075] actions/checkout"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        continue-on-error: true
+      - name: "[076] actions/jekyll-build-pages"
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697
+        continue-on-error: true
+      - name: "[077] stefanbuck/github-issue-parser"
+        uses: stefanbuck/github-issue-parser@cb6e97157cbf851e3a393ff8d57c93a484cc323f
+        continue-on-error: true
+      - name: "[078] actions/setup-java"
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        continue-on-error: true
+      - name: "[079] actions/setup-python"
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        continue-on-error: true
+      - name: "[080] docker/setup-buildx-action"
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+        continue-on-error: true
+      - name: "[081] qualcomm/minkipc/.github/actions/pull_docker_image"
+        uses: qualcomm/minkipc/.github/actions/pull_docker_image@a99e537a9ccdd1e140417537816028002bf2e996
+        continue-on-error: true
+      - name: "[082] actions/stale"
+        uses: actions/stale@7fb802b3079a276cf3c7e6ba9aa003c665b3f838
+        continue-on-error: true
+      - name: "[083] actions/setup-node"
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        continue-on-error: true
+      - name: "[084] jfrog/setup-jfrog-cli"
+        uses: jfrog/setup-jfrog-cli@deda456d982fc5e9a7a020b63eb0d2968aedd33e
+        continue-on-error: true
+      - name: "[085] actions/setup-node"
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        continue-on-error: true
+      - name: "[086] actions/create-github-app-token"
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547
+        continue-on-error: true
+      - name: "[087] actions/setup-python"
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        continue-on-error: true
+      - name: "[088] docker/setup-qemu-action"
+        uses: docker/setup-qemu-action@96fe6ef7f33517b61c61be40b68a1882f3264fb8
+        continue-on-error: true
+      - name: "[089] docker/setup-buildx-action"
+        uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e
+        continue-on-error: true
+      - name: "[090] thollander/actions-comment-pull-request"
+        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b
+        continue-on-error: true
+      - name: "[091] hustcer/setup-nu"
+        uses: hustcer/setup-nu@95cd3bfe252450ef7d35dd9a7ddecf3484341134
+        continue-on-error: true
+      - name: "[092] qualcomm/minkipc/.github/actions/loading"
+        uses: qualcomm/minkipc/.github/actions/loading@a99e537a9ccdd1e140417537816028002bf2e996
+        continue-on-error: true
+      - name: "[093] github/codeql-action/init"
+        uses: github/codeql-action/init@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2
+        continue-on-error: true
+      - name: "[094] astral-sh/setup-uv"
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        continue-on-error: true
+      - name: "[095] actions/setup-python"
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        continue-on-error: true
+      - name: "[096] msys2/setup-msys2"
+        uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e
+        continue-on-error: true
+      - name: "[097] actions/setup-python"
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        continue-on-error: true
+      - name: "[098] actions/checkout"
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        continue-on-error: true
+      - name: "[099] actions/checkout"
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+      - name: "[100] github/codeql-action/analyze"
+        uses: github/codeql-action/analyze@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2
+        continue-on-error: true
+      - name: "[101] actions/download-artifact"
+        uses: actions/download-artifact@9bc31d5ccc31df68ecc42ccf4149144866c47d8a
+        continue-on-error: true
+      - name: "[102] anchore/sbom-action/download-syft"
+        uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56
+        continue-on-error: true
+      - name: "[103] audioreach/meta-audioreach/.github/actions/build_docker_image"
+        uses: audioreach/meta-audioreach/.github/actions/build_docker_image@a7ef5a06b8c34862314c189db9ff5080d0ee5646
+        continue-on-error: true
+      - name: "[104] astral-sh/setup-uv"
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86
+        continue-on-error: true
+      - name: "[105] actions/checkout"
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        continue-on-error: true
+      - name: "[106] qualcomm-linux/video-driver/.github/actions/loading"
+        uses: qualcomm-linux/video-driver/.github/actions/loading@1875fc182ba4c69f64705af6794d837fcee968c7
+        continue-on-error: true
+      - name: "[107] actions/download-artifact"
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+      - name: "[108] qualcomm/repo-policy-action"
+        uses: qualcomm/repo-policy-action@3a2336d427a1b0afc93e51156990a4ee2ca60bff
+        continue-on-error: true
+      - name: "[109] cpp-linter/cpp-linter-action"
+        uses: cpp-linter/cpp-linter-action@774040af57f011a5fc47911f08ff0c3059d1835a
+        continue-on-error: true
+      - name: "[110] qualcomm/commit-emails-check-action"
+        uses: qualcomm/commit-emails-check-action@023f499de354b140ea268cecdb75f6231fb282ec
+        continue-on-error: true
+      - name: "[111] actions/download-artifact"
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        continue-on-error: true
+      - name: "[112] pnpm/action-setup"
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        continue-on-error: true
+      - name: "[113] docker/setup-docker-action"
+        uses: docker/setup-docker-action@73d4724fbf5a35e09681793722cf06186c27f833
+        continue-on-error: true
+      - name: "[114] actions/setup-node"
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        continue-on-error: true
+      - name: "[115] audioreach/meta-ar/.github/actions/process_urls"
+        uses: audioreach/meta-ar/.github/actions/process_urls@967515a008e07097699328d2c3e8bd8ddc2330b5
+        continue-on-error: true
+      - name: "[116] creydr/cherry-pick-action"
+        uses: creydr/cherry-pick-action@c0d4224d89a75edc7a4596b0ca8b5b4e18ac02be
+        continue-on-error: true
+      - name: "[117] actions/setup-node"
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        continue-on-error: true
+      - name: "[118] actions/setup-python"
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        continue-on-error: true
+      - name: "[119] qualcomm-linux/bitbake-lint-action"
+        uses: qualcomm-linux/bitbake-lint-action@1b3b5e7d6753138d75e7d179dd956c437824cb7a
+        continue-on-error: true
+      - name: "[120] actions/setup-python"
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        continue-on-error: true
+      - name: "[121] qualcomm/commit-emails-check-action"
+        uses: qualcomm/commit-emails-check-action@46c3958ed716495bf05e03c6d1a6760969b948ff
+        continue-on-error: true
+      - name: "[122] msys2/setup-msys2"
+        uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e
+        continue-on-error: true
+      - name: "[123] github/codeql-action/analyze"
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        continue-on-error: true
+      - name: "[124] qualcomm-linux/github-action-matrix-outputs-write"
+        uses: qualcomm-linux/github-action-matrix-outputs-write@59fdd8db9c91b623ec1111b9c081435b1533f529
+        continue-on-error: true
+      - name: "[125] todogroup/repolinter-action"
+        uses: todogroup/repolinter-action@4d478dcd860571382da7d512d6dc6dd5f554fbb2
+        continue-on-error: true
+      - name: "[126] actions/setup-go"
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        continue-on-error: true
+      - name: "[127] actions/stale"
+        uses: actions/stale@eb5cf3af3ac0a1aa4c9c45633dd1ae542a27a899
+        continue-on-error: true
+      - name: "[128] actions/setup-node"
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        continue-on-error: true
+      - name: "[129] wagoid/commitlint-github-action"
+        uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed
+        continue-on-error: true
+      - name: "[130] qualcomm-linux/meta-qcom/.github/actions/known-failures"
+        uses: qualcomm-linux/meta-qcom/.github/actions/known-failures@9dae624f0419930848e99aeb9db85bb974436ea7
+        continue-on-error: true
+      - name: "[131] actions/checkout"
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26
+        continue-on-error: true
+      - name: "[132] docker/metadata-action"
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302
+        continue-on-error: true
+      - name: "[133] actions/stale"
+        uses: actions/stale@4391f3da665fdf50b6810c1a66712fb9ba21aa93
+        continue-on-error: true
+      - name: "[134] docker/setup-qemu-action"
+        uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130
+        continue-on-error: true
+      - name: "[135] astral-sh/setup-uv"
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        continue-on-error: true
+      - name: "[136] actions/download-artifact"
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        continue-on-error: true
+  verify-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+      - run: pip install pyyaml
+      - run: >
+          python -I scripts/verify_actions_lockfile.py
+          --lockfile actions-lock.json
+          --path .github/workflows/*.yml
